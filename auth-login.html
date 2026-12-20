@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridWatch GH | Login</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar-class" aria-label="Main navigation">
+      <!-- Rebuilt by js/navbar.js according to login state; this is the logged-out fallback -->
+      <ul>
+        <li>
+          <a href="index.html" class="Homepage-link">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M20 6 10 20h7l-2 10 11-15h-7z%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2728%27 cy=%278%27 r=%273%27 fill=%27%2393c5fd%27/%3E%3C/svg%3E" alt="GridWatch GH Logo">
+            <span>GridWatch GH</span>
+          </a>
+        </li>
+        <li><a href="index.html">Live Feed</a></li>
+        <li><a href="tips.html">Safety &amp; Energy Tips</a></li>
+        <li><a href="report.html">Report Outage</a></li>
+        <li><a href="auth-login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Welcome Back</h1>
+    <p>Sign in to report power outages, confirm local updates, and manage your neighborhood preferences.</p>
+
+    <section id="login-section">
+      <h2>Login</h2>
+      <div id="form-message" class="alert hidden"></div>
+      <form id="login-form">
+        <div>
+          <label for="login-email">Email Address:</label><br>
+          <input type="email" id="login-email" name="email" required placeholder="you@example.com" autocomplete="email">
+        </div>
+        <br>
+        <div>
+          <label for="login-password">Password:</label><br>
+          <input type="password" id="login-password" name="password" required autocomplete="current-password">
+        </div>
+        <br>
+        <button type="submit">Log In</button>
+      </form>
+
+      <p>Don't have an account? <a href="auth-register.html">Register here</a></p>
+
+      <div class="demo-box">
+        <strong>Demo accounts</strong> (testing only)
+        <div class="demo-buttons">
+          <button type="button" class="secondary" data-demo-email="testuser@example.com" data-demo-password="password123">Fill demo user</button>
+          <button type="button" class="secondary" data-demo-email="admin@gridwatch.gh" data-demo-password="admin12345">Fill demo admin</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 GridWatch GH</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridWatch GH | Admin Moderation &amp; Insights</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+  <header>
+    <nav class="navbar-class" aria-label="Main navigation">
+      <ul>
+        <li>
+          <a href="index.html" class="Homepage-link">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M20 6 10 20h7l-2 10 11-15h-7z%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2728%27 cy=%278%27 r=%273%27 fill=%27%2393c5fd%27/%3E%3C/svg%3E" alt="GridWatch GH Logo">
+            <span>GridWatch GH</span>
+          </a>
+        </li>
+        <li><a href="index.html">Live Feed</a></li>
+        <li><a href="tips.html">Safety &amp; Energy Tips</a></li>
+        <li><a href="report.html">Report Outage</a></li>
+        <li><a href="auth-login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hidden">
+    <h1>Admin Moderation &amp; Platform Insights</h1>
+    <p><em>Restricted Access: Admin Role Only</em></p>
+    <div id="admin-message" class="alert hidden"></div>
+
+    <section id="admin-metrics">
+      <h2>Platform Metrics</h2>
+      <ul>
+        <li>Total Outage Reports Logged: <strong id="metric-total-reports">…</strong></li>
+        <li>Active Outage Areas Right Now: <strong id="metric-active-areas">…</strong></li>
+        <li>Registered Community Users: <strong id="metric-total-users">…</strong></li>
+        <li>Reports in the Last 24h: <strong id="metric-reports-24h">…</strong></li>
+        <li>Published Advisories: <strong id="metric-total-tips">…</strong></li>
+      </ul>
+      <p class="muted"><small>"Active outage area" = an area whose most recent report in the last 24 hours is an Outage.</small></p>
+    </section>
+
+    <section id="report-moderation">
+      <h2>Moderate Outage Reports</h2>
+      <form id="admin-report-search-form" class="inline-form">
+        <input type="text" id="admin-report-search" placeholder="Search by area, notes or reporter…">
+        <button type="submit">Search</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Area</th><th>Status</th><th>Notes</th><th>Reported By</th><th>Confirms</th><th>Verified</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="reports-tbody"><tr><td colspan="8" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="manage-advisories">
+      <h2 id="advisory-form-heading">Publish Official Safety Advisory</h2>
+      <form id="publish-tip-form">
+        <div>
+          <label for="tip-title">Advisory Title:</label><br>
+          <input type="text" id="tip-title" name="title" required minlength="3" maxlength="150" placeholder="e.g., Preparing Backup Power Before Planned ECG Maintenance">
+        </div>
+        <br>
+        <div>
+          <label for="tip-cat">Category:</label><br>
+          <select id="tip-cat" name="category" required>
+            <option value="Surge Protection">Surge Protection</option>
+            <option value="Load Management">Appliance Load Management</option>
+            <option value="Battery Care">Inverter &amp; Battery Care</option>
+            <option value="Generator Safety">Generator Safety</option>
+          </select>
+        </div>
+        <br>
+        <div>
+          <label for="tip-content">Advisory Details:</label><br>
+          <textarea id="tip-content" name="content" rows="6" cols="50" required minlength="10" maxlength="5000" placeholder="Write clear, actionable safety or energy-saving steps..."></textarea>
+        </div>
+        <br>
+        <button type="submit" id="tip-submit">Publish Advisory</button>
+        <button type="button" id="tip-cancel" class="secondary hidden">Cancel Edit</button>
+      </form>
+
+      <h3>Existing Advisories</h3>
+      <ul id="advisory-list" class="plain-list"><li class="muted">Loading…</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 GridWatch GH — Admin Panel</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

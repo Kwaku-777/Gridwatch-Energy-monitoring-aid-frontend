@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridWatch GH | Live Power Outage Feed</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar-class" aria-label="Main navigation">
+      <!-- Rebuilt by js/navbar.js according to login state; this is the logged-out fallback -->
+      <ul>
+        <li>
+          <a href="index.html" class="Homepage-link">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M20 6 10 20h7l-2 10 11-15h-7z%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2728%27 cy=%278%27 r=%273%27 fill=%27%2393c5fd%27/%3E%3C/svg%3E" alt="GridWatch GH Logo">
+            <span>GridWatch GH</span>
+          </a>
+        </li>
+        <li><a href="index.html">Live Feed</a></li>
+        <li><a href="tips.html">Safety &amp; Energy Tips</a></li>
+        <li><a href="report.html">Report Outage</a></li>
+        <li><a href="auth-login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro-section">
+      <h1>GridWatch GH — Community Power Outage Log &amp; Backup Planner</h1>
+      <p>Track real-time power status across neighborhoods in Ghana, confirm local reports, and plan your work or study around outages.</p>
+      <a href="report.html">Submit Power Status Report</a>
+    </section>
+
+    <section id="neighborhood-summary">
+      <h2>Your Area Summary</h2>
+      <p>Selected Area: <strong id="user-area-name">East Legon</strong> (<a id="change-area-link" href="profile.html">Change Area</a>)</p>
+      <ul>
+        <li>Current Status Trend: <strong id="area-status-trend">Loading…</strong></li>
+        <li>Last Updated: <time id="area-last-updated">—</time></li>
+      </ul>
+    </section>
+
+    <section id="feed-filters">
+      <h2>Filter Live Power Reports</h2>
+      <form id="filter-form">
+        <div>
+          <label for="search-area">Search Area / Neighborhood:</label>
+          <input type="text" id="search-area" list="accra-areas" placeholder="e.g., East Legon, Madina, Kumasi" autocomplete="off">
+          <datalist id="accra-areas">
+          <option value="Abelenkpe">
+          <option value="Achimota">
+          <option value="Adabraka">
+          <option value="Adenta">
+          <option value="Adjiringanor">
+          <option value="Airport Residential">
+          <option value="Ashaiman">
+          <option value="Ashaley Botwe">
+          <option value="Asylum Down">
+          <option value="Atomic">
+          <option value="Baatsona">
+          <option value="Cantonments">
+          <option value="Dansoman">
+          <option value="Darkuman">
+          <option value="Dome">
+          <option value="Dzorwulu">
+          <option value="East Legon">
+          <option value="Gbawe">
+          <option value="Haatso">
+          <option value="Kaneshie">
+          <option value="Kasoa">
+          <option value="Korle Bu">
+          <option value="Kwabenya">
+          <option value="Kwashieman">
+          <option value="Labadi">
+          <option value="Labone">
+          <option value="Lapaz">
+          <option value="Lashibi">
+          <option value="Legon">
+          <option value="Madina">
+          <option value="Mallam">
+          <option value="Mamprobi">
+          <option value="McCarthy Hill">
+          <option value="North Legon">
+          <option value="Nungua">
+          <option value="Odorkor">
+          <option value="Ogbojo">
+          <option value="Osu">
+          <option value="Ridge">
+          <option value="Roman Ridge">
+          <option value="Sakumono">
+          <option value="Shiashie">
+          <option value="Spintex">
+          <option value="Taifa">
+          <option value="Tema">
+          <option value="Teshie">
+          <option value="Weija">
+          <option value="West Legon">
+          </datalist>
+        </div>
+        <div>
+          <label for="filter-status">Power Status:</label>
+          <select id="filter-status" name="filter-status">
+            <option value="all">All Statuses</option>
+            <option value="Power On">Power On</option>
+            <option value="Outage">Outage</option>
+            <option value="Low Voltage / Fluctuating">Low Voltage / Fluctuating</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-recency">Recency:</label>
+          <select id="filter-recency" name="filter-recency">
+            <option value="all">Any Time</option>
+            <option value="1h">Last 1 Hour</option>
+            <option value="6h">Last 6 Hours</option>
+            <option value="24h">Last 24 Hours</option>
+          </select>
+        </div>
+        <div class="form-buttons">
+          <button type="submit">Apply Filters</button>
+          <button type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="outage-feed">
+      <h2>Live Community Power Feed</h2>
+      <div id="feed-message" class="alert hidden"></div>
+      <div id="feed-list" aria-live="polite"><p class="muted">Loading reports…</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 GridWatch GH — CS3139 Web Technologies Project</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/feed.js"></script>
+</body>
+</html>

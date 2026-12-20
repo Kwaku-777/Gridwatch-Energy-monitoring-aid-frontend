@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridWatch GH | Report Power Status</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar-class" aria-label="Main navigation">
+      <!-- Rebuilt by js/navbar.js according to login state; this is the logged-out fallback -->
+      <ul>
+        <li>
+          <a href="index.html" class="Homepage-link">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M20 6 10 20h7l-2 10 11-15h-7z%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2728%27 cy=%278%27 r=%273%27 fill=%27%2393c5fd%27/%3E%3C/svg%3E" alt="GridWatch GH Logo">
+            <span>GridWatch GH</span>
+          </a>
+        </li>
+        <li><a href="index.html">Live Feed</a></li>
+        <li><a href="tips.html">Safety &amp; Energy Tips</a></li>
+        <li><a href="report.html">Report Outage</a></li>
+        <li><a href="auth-login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Log Live Power Status Report</h1>
+    <p>Help your neighbors plan ahead by sharing accurate power conditions in your area. <em>You need to be logged in to post.</em></p>
+
+    <section id="report-form-section">
+      <div id="form-message" class="alert hidden"></div>
+      <form id="power-report-form">
+        <div>
+          <label for="report-area">Area / Neighborhood:</label>
+          <input type="text" id="report-area" name="report-area" list="accra-areas" required maxlength="80" placeholder="Type or select an area in Accra..." autocomplete="off">
+          <datalist id="accra-areas">
+          <option value="Abelenkpe">
+          <option value="Achimota">
+          <option value="Adabraka">
+          <option value="Adenta">
+          <option value="Adjiringanor">
+          <option value="Airport Residential">
+          <option value="Ashaiman">
+          <option value="Ashaley Botwe">
+          <option value="Asylum Down">
+          <option value="Atomic">
+          <option value="Baatsona">
+          <option value="Cantonments">
+          <option value="Dansoman">
+          <option value="Darkuman">
+          <option value="Dome">
+          <option value="Dzorwulu">
+          <option value="East Legon">
+          <option value="Gbawe">
+          <option value="Haatso">
+          <option value="Kaneshie">
+          <option value="Kasoa">
+          <option value="Korle Bu">
+          <option value="Kwabenya">
+          <option value="Kwashieman">
+          <option value="Labadi">
+          <option value="Labone">
+          <option value="Lapaz">
+          <option value="Lashibi">
+          <option value="Legon">
+          <option value="Madina">
+          <option value="Mallam">
+          <option value="Mamprobi">
+          <option value="McCarthy Hill">
+          <option value="North Legon">
+          <option value="Nungua">
+          <option value="Odorkor">
+          <option value="Ogbojo">
+          <option value="Osu">
+          <option value="Ridge">
+          <option value="Roman Ridge">
+          <option value="Sakumono">
+          <option value="Shiashie">
+          <option value="Spintex">
+          <option value="Taifa">
+          <option value="Tema">
+          <option value="Teshie">
+          <option value="Weija">
+          <option value="West Legon">
+          </datalist>
+        </div>
+        <br>
+
+        <fieldset>
+          <legend>Current Power Status:</legend>
+          <label><input type="radio" name="status" value="Outage" required> Outage (Lights Off / Dumsor)</label><br>
+          <label><input type="radio" name="status" value="Low Voltage / Fluctuating"> Low Voltage / Fluctuating</label><br>
+          <label><input type="radio" name="status" value="Power On"> Power On (Stable)</label>
+        </fieldset>
+        <br>
+
+        <div>
+          <label for="report-duration">Estimated Duration (Optional):</label><br>
+          <input type="text" id="report-duration" name="estimated_duration" maxlength="100" placeholder="e.g., 2 hours, Until morning, Unknown">
+        </div>
+        <br>
+
+        <div>
+          <label for="report-notes">Additional Notes / Observations:</label><br>
+          <textarea id="report-notes" name="notes" rows="4" cols="50" maxlength="1000" placeholder="Describe any transformer noise, scheduled maintenance notice, or affected landmarks..."></textarea>
+        </div>
+        <br>
+
+        <div>
+          <label for="report-timestamp">Timestamp:</label><br>
+          <input type="datetime-local" id="report-timestamp" name="timestamp" required>
+        </div>
+        <br>
+
+        <button type="submit">Publish Status Report</button>
+        <a href="index.html">Cancel</a>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 GridWatch GH</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

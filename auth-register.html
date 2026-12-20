@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridWatch GH | Register</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar-class" aria-label="Main navigation">
+      <!-- Rebuilt by js/navbar.js according to login state; this is the logged-out fallback -->
+      <ul>
+        <li>
+          <a href="index.html" class="Homepage-link">
+            <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M20 6 10 20h7l-2 10 11-15h-7z%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2728%27 cy=%278%27 r=%273%27 fill=%27%2393c5fd%27/%3E%3C/svg%3E" alt="GridWatch GH Logo">
+            <span>GridWatch GH</span>
+          </a>
+        </li>
+        <li><a href="index.html">Live Feed</a></li>
+        <li><a href="tips.html">Safety &amp; Energy Tips</a></li>
+        <li><a href="report.html">Report Outage</a></li>
+        <li><a href="auth-login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Join GridWatch GH</h1>
+    <p>Create a free account to report power outages, confirm local updates, and bookmark safety guides.</p>
+
+    <section id="register-section">
+      <h2>Create an Account</h2>
+      <div id="form-message" class="alert hidden"></div>
+      <form id="register-form">
+        <div>
+          <label for="reg-name">Full Name:</label><br>
+          <input type="text" id="reg-name" name="name" required minlength="2" maxlength="100" placeholder="e.g., Ama Mensah" autocomplete="name">
+        </div>
+        <br>
+        <div>
+          <label for="reg-email">Email Address:</label><br>
+          <input type="email" id="reg-email" name="email" required placeholder="ama@example.com" autocomplete="email">
+        </div>
+        <br>
+        <div>
+          <label for="reg-password">Password (min. 6 characters):</label><br>
+          <input type="password" id="reg-password" name="password" required minlength="6" autocomplete="new-password">
+        </div>
+        <br>
+        <div>
+          <label for="reg-city">City:</label><br>
+          <input type="text" id="reg-city" name="city" required maxlength="80" placeholder="e.g., Accra, Kumasi, Takoradi">
+        </div>
+        <br>
+        <div>
+          <label for="reg-neighborhood">Suburb / Neighborhood:</label><br>
+          <input type="text" required maxlength="80" id="reg-neighborhood" name="neighborhood" list="accra-areas" placeholder="e.g., East Legon, Madina, Haatso" autocomplete="off">
+          <datalist id="accra-areas">
+          <option value="Abelenkpe">
+          <option value="Achimota">
+          <option value="Adabraka">
+          <option value="Adenta">
+          <option value="Adjiringanor">
+          <option value="Airport Residential">
+          <option value="Ashaiman">
+          <option value="Ashaley Botwe">
+          <option value="Asylum Down">
+          <option value="Atomic">
+          <option value="Baatsona">
+          <option value="Cantonments">
+          <option value="Dansoman">
+          <option value="Darkuman">
+          <option value="Dome">
+          <option value="Dzorwulu">
+          <option value="East Legon">
+          <option value="Gbawe">
+          <option value="Haatso">
+          <option value="Kaneshie">
+          <option value="Kasoa">
+          <option value="Korle Bu">
+          <option value="Kwabenya">
+          <option value="Kwashieman">
+          <option value="Labadi">
+          <option value="Labone">
+          <option value="Lapaz">
+          <option value="Lashibi">
+          <option value="Legon">
+          <option value="Madina">
+          <option value="Mallam">
+          <option value="Mamprobi">
+          <option value="McCarthy Hill">
+          <option value="North Legon">
+          <option value="Nungua">
+          <option value="Odorkor">
+          <option value="Ogbojo">
+          <option value="Osu">
+          <option value="Ridge">
+          <option value="Roman Ridge">
+          <option value="Sakumono">
+          <option value="Shiashie">
+          <option value="Spintex">
+          <option value="Taifa">
+          <option value="Tema">
+          <option value="Teshie">
+          <option value="Weija">
+          <option value="West Legon">
+          </datalist>
+        </div>
+        <br>
+        <div>
+          <label for="reg-backup">Preferred Backup Setup:</label><br>
+          <select id="reg-backup" name="backup_setup" required>
+            <option value="">-- Select Backup Power Setup --</option>
+            <option value="Inverter">Inverter</option>
+            <option value="Solar">Solar System</option>
+            <option value="Generator">Fuel Generator</option>
+            <option value="Power Bank">Power Bank / Rechargeable Lamps</option>
+            <option value="None">None</option>
+          </select>
+        </div>
+        <br>
+        <button type="submit">Register Account</button>
+      </form>
+
+      <p>Already have an account? <a href="auth-login.html">Log in here</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 GridWatch GH</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
