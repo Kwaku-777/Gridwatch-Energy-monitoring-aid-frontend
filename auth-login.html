@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GridWatch GH | Login</title>
+  <title>Login</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <nav class="navbar-class" aria-label="Main navigation">
-      <!-- Rebuilt by js/navbar.js according to login state; this is the logged-out fallback -->
       <ul>
         <li>
           <a href="index.html" class="Homepage-link">
@@ -19,7 +18,7 @@
           </a>
         </li>
         <li><a href="index.html">Live Feed</a></li>
-        <li><a href="tips.html">Safety &amp; Energy Tips</a></li>
+        <li><a href="tips.html">Safety/Energy Tips</a></li>
         <li><a href="report.html">Report Outage</a></li>
         <li><a href="auth-login.html">Login</a></li>
       </ul>
@@ -27,16 +26,14 @@
   </header>
 
   <main>
-    <h1>Welcome Back</h1>
-    <p>Sign in to report power outages, confirm local updates, and manage your neighborhood preferences.</p>
-
+    <h1>Welcome/Welcome Back</h1>
     <section id="login-section">
       <h2>Login</h2>
       <div id="form-message" class="alert hidden"></div>
       <form id="login-form">
         <div>
           <label for="login-email">Email Address:</label><br>
-          <input type="email" id="login-email" name="email" required placeholder="you@example.com" autocomplete="email">
+          <input type="email" id="login-email" name="email" required placeholder="dalamadur@gmail.com" autocomplete="email">
         </div>
         <br>
         <div>
@@ -47,10 +44,10 @@
         <button type="submit">Log In</button>
       </form>
 
-      <p>Don't have an account? <a href="auth-register.html">Register here</a></p>
+      <p>Lacking an account? <a href="auth-register.html">Register here</a></p>
 
       <div class="demo-box">
-        <strong>Demo accounts</strong> (testing only)
+        <strong>Demo accounts</strong> (testing purposes)
         <div class="demo-buttons">
           <button type="button" class="secondary" data-demo-email="labrat@gmail.com" data-demo-password="password123">Fill demo user</button>
           <button type="button" class="secondary" data-demo-email="admin@gmail.com" data-demo-password="admin12345">Fill demo admin</button>
