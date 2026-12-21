@@ -1,9 +1,7 @@
-/* admin.js — moderation, advisories and metrics (admin.html). Admin role only. */
 (function () {
   const main = document.querySelector("main");
   const message = document.getElementById("admin-message");
 
-  // ---- Frontend route guard (the real enforcement is the backend RBAC) ----
   if (!isLoggedIn()) { requireLogin(); return; }
   if (!isAdmin()) {
     document.body.innerHTML = '<main><h1>Access denied</h1><p>This page is for administrators only.</p><p><a href="index.html">&larr; Back to the live feed</a></p></main>';
@@ -11,7 +9,6 @@
   }
   main.classList.remove("hidden");
 
-  /* ---------- Metrics ---------- */
   async function loadMetrics() {
     try {
       const m = await api("/api/admin/metrics");
@@ -25,7 +22,6 @@
     }
   }
 
-  /* ---------- Report moderation ---------- */
   const tbody = document.getElementById("reports-tbody");
   const searchInput = document.getElementById("admin-report-search");
 
@@ -78,7 +74,6 @@
     loadReports();
   });
 
-  /* ---------- Advisories: publish / edit / delete ---------- */
   const form = document.getElementById("publish-tip-form");
   const titleIn = document.getElementById("tip-title");
   const catIn = document.getElementById("tip-cat");
