@@ -46,7 +46,6 @@
       showMessage(message, err.message, "error");
     }
   }
-
   listEl.addEventListener("click", async function (e) {
     const btn = e.target.closest(".bookmark-button");
     if (!btn) return;
