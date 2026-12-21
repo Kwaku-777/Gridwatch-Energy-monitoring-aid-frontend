@@ -1,4 +1,3 @@
-/* tips.js — Safety & Energy-Saving Tips: search, filter, bookmark (tips.html). */
 (function () {
   const listEl = document.getElementById("tips-list");
   const form = document.getElementById("tips-filter-form");
@@ -8,7 +7,6 @@
   const bmOnly = document.getElementById("tip-bookmarked-only");
   const message = document.getElementById("tips-message");
   const focusId = new URLSearchParams(location.search).get("id");
-
   if (isLoggedIn()) bmRow.classList.remove("hidden");
 
   function cardHtml(t) {
@@ -72,6 +70,5 @@
   form.addEventListener("reset", function () { setTimeout(load, 0); });
   catSel.addEventListener("change", load);
   bmOnly.addEventListener("change", load);
-
   load();
 })();
