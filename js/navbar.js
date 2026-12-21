@@ -1,4 +1,3 @@
-/* navbar.js — builds the nav bar from the current session (guest / user / admin). */
 (function () {
   const ul = document.querySelector(".navbar-class ul");
   if (!ul) return;
