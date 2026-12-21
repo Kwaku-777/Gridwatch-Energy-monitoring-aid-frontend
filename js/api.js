@@ -3,7 +3,6 @@ const STATUS_LOW = "Low Voltage / Fluctuating";
 const STORAGE_TOKEN = "gw_token";
 const STORAGE_USER = "gw_user";
 
-/* ---------- session (token + cached user) ---------- */
 function getToken() {
   try { return localStorage.getItem(STORAGE_TOKEN); } catch (e) { return null; }
 }
@@ -14,21 +13,20 @@ function setSession(token, user) {
   try {
     localStorage.setItem(STORAGE_TOKEN, token);
     localStorage.setItem(STORAGE_USER, JSON.stringify(user));
-  } catch (e) { /* storage blocked: user will simply have to log in again */ }
+  } catch (e) {}
 }
 function updateStoredUser(user) {
-  try { localStorage.setItem(STORAGE_USER, JSON.stringify(user)); } catch (e) { /* ignore */ }
+  try { localStorage.setItem(STORAGE_USER, JSON.stringify(user)); } catch (e) {}
 }
 function clearSession() {
   try {
     localStorage.removeItem(STORAGE_TOKEN);
     localStorage.removeItem(STORAGE_USER);
-  } catch (e) { /* ignore */ }
+  } catch (e) {}
 }
 function isLoggedIn() { return !!getToken() && !!getUser(); }
 function isAdmin() { const u = getUser(); return !!u && u.role === "admin"; }
 
-/** Redirect to the login page if there is no session. Returns true when logged in. */
 function requireLogin() {
   if (isLoggedIn()) return true;
   const here = location.pathname.split("/").pop() || "index.html";
@@ -36,7 +34,6 @@ function requireLogin() {
   return false;
 }
 
-/* ---------- fetch wrapper ---------- */
 async function api(path, options = {}) {
   const headers = { "Content-Type": "application/json" };
   const token = getToken();
@@ -54,10 +51,9 @@ async function api(path, options = {}) {
   }
 
   let data = {};
-  try { data = await response.json(); } catch (e) { /* non-JSON body */ }
+  try { data = await response.json(); } catch (e) {}
 
   if (!response.ok) {
-    // Expired / invalid token on a protected call: drop the stale session
     if (response.status === 401 && token) {
       clearSession();
     }
@@ -68,7 +64,6 @@ async function api(path, options = {}) {
   return data;
 }
 
-/* ---------- small UI helpers ---------- */
 function escapeHtml(value) {
   return String(value === null || value === undefined ? "" : value)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
