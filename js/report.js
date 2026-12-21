@@ -1,4 +1,3 @@
-/* report.js — post a live power status report (login required). */
 (function () {
   if (!requireLogin()) return;
 
@@ -13,7 +12,6 @@
       "T" + pad(date.getHours()) + ":" + pad(date.getMinutes());
   }
 
-  // Sensible defaults: the user's own neighbourhood and "right now"
   const user = getUser();
   if (user && user.neighborhood) areaInput.value = user.neighborhood;
   tsInput.value = toLocalInputValue(new Date());
