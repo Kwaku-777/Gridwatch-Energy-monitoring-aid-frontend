@@ -1,15 +1,12 @@
-/* auth.js — login (auth-login.html) and registration (auth-register.html). */
 (function () {
   const message = document.getElementById("form-message");
   const params = new URLSearchParams(location.search);
 
-  // Only allow redirects to our own pages (no open redirect)
   function nextPage() {
     const next = params.get("next") || "index.html";
     return /^[a-z0-9-]+\.html$/i.test(next) ? next : "index.html";
   }
 
-  // Already signed in? No need to see these pages.
   if (isLoggedIn()) { location.replace(nextPage()); return; }
 
   const loginForm = document.getElementById("login-form");
@@ -35,7 +32,6 @@
       }
     });
 
-    // Demo account helpers
     document.querySelectorAll("[data-demo-email]").forEach(function (b) {
       b.addEventListener("click", function () {
         document.getElementById("login-email").value = b.dataset.demoEmail;
