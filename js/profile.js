@@ -1,4 +1,3 @@
-/* profile.js — edit profile, bookmarks, my reports (profile.html). */
 (function () {
   if (!requireLogin()) return;
 
@@ -51,7 +50,6 @@
     }
   });
 
-  /* ---------- Bookmarks ---------- */
   async function loadBookmarks() {
     try {
       const data = await api("/api/users/me/bookmarks");
@@ -81,7 +79,6 @@
     }
   });
 
-  /* ---------- My reports ---------- */
   async function loadReports() {
     try {
       const data = await api("/api/users/me/reports");
