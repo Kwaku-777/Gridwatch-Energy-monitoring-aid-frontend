@@ -1,4 +1,3 @@
-/* feed.js — live feed, filters, area summary and report confirmations (index.html). */
 (function () {
   const feedEl = document.getElementById("outage-feed");
   const listEl = document.getElementById("feed-list");
@@ -9,7 +8,6 @@
   const message = document.getElementById("feed-message");
   const user = getUser();
 
-  /* ---------- Area summary ---------- */
   async function loadSummary(area) {
     const nameEl = document.getElementById("user-area-name");
     const trendEl = document.getElementById("area-status-trend");
@@ -40,7 +38,6 @@
     }
   }
 
-  /* ---------- Feed ---------- */
   function cardHtml(r) {
     const verifiedBadge = r.verified ? ' | <span class="badge badge-verified">&#10003; Verified Report</span>' : "";
     let btn;
@@ -85,7 +82,6 @@
     }
   }
 
-  /* ---------- Confirm / un-confirm (event delegation) ---------- */
   listEl.addEventListener("click", async function (e) {
     const btn = e.target.closest(".upvote-button");
     if (!btn || btn.disabled) return;
@@ -111,17 +107,15 @@
     }
   });
 
-  /* ---------- Filters ---------- */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     loadFeed();
     if (areaInput.value.trim() && !isLoggedIn()) loadSummary(areaInput.value.trim());
   });
   form.addEventListener("reset", function () {
-    setTimeout(loadFeed, 0); // wait for the form to actually clear first
+    setTimeout(loadFeed, 0); 
   });
 
-  /* ---------- Init ---------- */
   const summaryArea = (user && user.neighborhood) || "East Legon";
   loadSummary(summaryArea);
   loadFeed();
